@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Science Hub Pro</title>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial;
+  }
+
+  body {
+    background: #0b1020;
+    color: white;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 60px;
+    background: rgba(255,255,255,0.05);
+    position: sticky;
+    top: 0;
+  }
+
+  .logo {
+    color: #4dd0e1;
+    font-weight: bold;
+    font-size: 22px;
+  }
+
+  nav a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    color: #4dd0e1;
+  }
+
+  /* HERO */
+  .hero {
+    padding: 90px 20px;
+    text-align: center;
+    background: radial-gradient(circle at top, #1a237e, #0b1020);
+  }
+
+  .hero h1 {
+    font-size: 45px;
+  }
+
+  .hero p {
+    max-width: 650px;
+    margin: 20px auto;
+    color: #cfd8dc;
+  }
+
+  /* COURSE LIST */
+  .courses {
+    padding: 60px;
+  }
+
+  .course-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+
+  .course-card {
+    background: rgba(255,255,255,0.06);
+    padding: 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .course-card:hover {
+    transform: translateY(-5px);
+    background: rgba(77,208,225,0.1);
+  }
+
+  /* LEARNING PANEL */
+  .lesson {
+    display: none;
+    padding: 60px;
+    background: #0f1733;
+    border-top: 2px solid rgba(77,208,225,0.3);
+  }
+
+  .lesson.active {
+    display: block;
+  }
+
+  .lesson h2 {
+    color: #4dd0e1;
+    margin-bottom: 20px;
+  }
+
+  .box {
+    background: rgba(255,255,255,0.06);
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+  }
+
+  .btn {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: #4dd0e1;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  footer {
+    text-align: center;
+    padding: 20px;
+    background: #060913;
+    color: #90a4ae;
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Science Hub Pro</div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#courses">Courses</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Learn Science the Smart Way</h1>
+  <p>Click any course to open a full learning experience with explanations, examples, and guided lessons.</p>
+</section>
+
+<!-- COURSES -->
+<section class="courses" id="courses">
+  <h2 style="text-align:center; color:#4dd0e1; margin-bottom:30px;">Courses</h2>
+
+  <div class="course-list">
+
+    <div class="course-card" onclick="openLesson('physics')">
+      Physics Basics
+    </div>
+
+    <div class="course-card" onclick="openLesson('chemistry')">
+      Chemistry Fundamentals
+    </div>
+
+    <div class="course-card" onclick="openLesson('biology')">
+      Biology Essentials
+    </div>
+
+    <div class="course-card" onclick="openLesson('cs')">
+      Computer Science
+    </div>
+
+  </div>
+</section>
+
+<!-- LESSONS -->
+
+<div id="physics" class="lesson">
+  <h2>Physics Basics</h2>
+  <p>Understand how forces, motion, and energy shape the world around you.</p>
+
+  <div class="box">
+    <h3>Key Topics</h3>
+    <ul>
+      <li>Newton’s Laws</li>
+      <li>Force & Motion</li>
+      <li>Gravity</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h3>Example</h3>
+    <p>If you push an object, it moves because force = mass × acceleration.</p>
+  </div>
+
+  <button class="btn" onclick="closeLesson()">Close Lesson</button>
+</div>
+
+<div id="chemistry" class="lesson">
+  <h2>Chemistry Fundamentals</h2>
+
+  <div class="box">
+    <h3>Key Topics</h3>
+    <ul>
+      <li>Atoms</li>
+      <li>Periodic Table</li>
+      <li>Reactions</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h3>Example</h3>
+    <p>Water (H₂O) is made from hydrogen and oxygen atoms bonding together.</p>
+  </div>
+
+  <button class="btn" onclick="closeLesson()">Close Lesson</button>
+</div>
+
+<div id="biology" class="lesson">
+  <h2>Biology Essentials</h2>
+
+  <div class="box">
+    <h3>Key Topics</h3>
+    <ul>
+      <li>Cells</li>
+      <li>DNA</li>
+      <li>Human Body</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h3>Example</h3>
+    <p>Cells are the basic building blocks of all living organisms.</p>
+  </div>
+
+  <button class="btn" onclick="closeLesson()">Close Lesson</button>
+</div>
+
+<div id="cs" class="lesson">
+  <h2>Computer Science</h2>
+
+  <div class="box">
+    <h3>Key Topics</h3>
+    <ul>
+      <li>Algorithms</li>
+      <li>Programming</li>
+      <li>Data Structures</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h3>Example</h3>
+    <p>An algorithm is a step-by-step method to solve a problem.</p>
+  </div>
+
+  <button class="btn" onclick="closeLesson()">Close Lesson</button>
+</div>
+
+<footer>
+  © 2026 Science Hub Pro
+</footer>
+
+<script>
+  function openLesson(id) {
+    document.querySelectorAll('.lesson').forEach(l => l.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo({ top: document.getElementById(id).offsetTop, behavior: 'smooth' });
+  }
+
+  function closeLesson() {
+    document.querySelectorAll('.lesson').forEach(l => l.classList.remove('active'));
+  }
+</script>
+
+</body>
+</html>
